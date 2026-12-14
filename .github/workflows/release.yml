@@ -1,0 +1,35 @@
+name: Publicar versión de Windows
+
+# Al subir una etiqueta vX.Y.Z se compila el .exe portable en Windows
+# y se publica como Release. La web descarga siempre la última release.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci --no-fund --no-audit
+      - run: npx electron-builder --win portable --x64
+      - name: Preparar el ejecutable con nombre estable
+        shell: pwsh
+        run: |
+          $exe = Get-ChildItem dist/*-portable.exe | Select-Object -First 1
+          Copy-Item $exe.FullName dist/Muse-Windows-portable.exe
+      - name: Publicar la Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/Muse-Windows-portable.exe
+            dist/*-portable.exe
+          generate_release_notes: true
