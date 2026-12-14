@@ -1,0 +1,34 @@
+MUSE PARA WINDOWS (no oficial)
+==============================
+
+QUÉ ES
+Una app de escritorio para Windows con una pestaña por IA: Muse, ChatGPT,
+Gemini, Claude, Grok, Copilot, Perplexity y DeepSeek. Cada pestaña tiene
+su sesión persistente separada: inicias sesión una vez en cada servicio
+con tu propia cuenta y ya no te lo vuelve a pedir, igual que en el
+navegador. Las pestañas se cargan solo cuando las abres por primera vez.
+Atajos: Ctrl+1..8 cambia de IA, Ctrl+Tab siguiente, Ctrl+R recarga,
+Ctrl+H va al inicio de la pestaña.
+
+Es tu misma cuenta, con tus mismos chats y tus mismos límites de uso.
+No es una app oficial de Meta y no cambia nada de tu cuenta.
+
+CÓMO USARLA
+- Muse-Windows-1.1.0-portable.exe: doble clic y a funcionar, sin instalar.
+- O descomprime el ZIP y ejecuta Muse.exe.
+
+Windows puede mostrar un aviso de SmartScreen ("Windows protegió tu PC")
+porque el ejecutable no está firmado con un certificado de pago.
+Pulsa "Más información" -> "Ejecutar de todas formas".
+
+DETALLES
+- Cerrar la ventana la minimiza a la bandeja (icono junto al reloj).
+  Para salir del todo: clic derecho en el icono -> Salir, o Ctrl+Q.
+- Los enlaces a webs externas se abren en tu navegador; el login de
+  Meta y Muse se quedan dentro de la app.
+- Ctrl+H: ir al inicio. Ctrl+R: recargar.
+
+CÓDIGO FUENTE
+Está en la carpeta del proyecto (src/main.cjs). Para compilarla tú:
+  npm install
+  npm run build:win

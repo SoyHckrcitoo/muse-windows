@@ -1,0 +1,40 @@
+{
+  "author": "SoyHckrcitoo",
+  "build": {
+    "appId": "com.soyhckrcitoo.musewindows",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "portable": {
+      "artifactName": "Muse-Windows-${version}-portable.exe"
+    },
+    "productName": "Muse",
+    "win": {
+      "artifactName": "Muse-Windows-${version}-${arch}.${ext}",
+      "icon": "build/icon.ico",
+      "signAndEditExecutable": false,
+      "target": [
+        "zip",
+        "portable"
+      ]
+    }
+  },
+  "description": "App de escritorio no oficial para Windows con pestañas de Muse, ChatGPT, Gemini, Claude, Grok, Copilot, Perplexity y DeepSeek, cada una con su sesión persistente.",
+  "devDependencies": {
+    "electron": "33.2.1",
+    "electron-builder": "25.1.8"
+  },
+  "license": "MIT",
+  "main": "src/main.cjs",
+  "name": "muse-windows",
+  "scripts": {
+    "build:win": "electron-builder --win zip portable --x64",
+    "build:win-zip": "electron-builder --win zip --x64",
+    "start": "electron ."
+  },
+  "version": "1.1.0"
+}

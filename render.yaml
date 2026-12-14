@@ -1,0 +1,21 @@
+# Blueprint de Render: web estática de descarga.
+# En Render: New > Blueprint > conecta este repositorio y listo.
+services:
+  - type: web
+    name: muse-windows
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: ./site
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: X-Frame-Options
+        value: SAMEORIGIN
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /index.html
+        name: Cache-Control
+        value: public, max-age=300
